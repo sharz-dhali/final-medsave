@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Personal Dashboard - MedSave Healthcare Platform</title>
+    <link rel="stylesheet" href="../css/main.css" />
+    <meta name="description" content="Manage your healthcare savings, track spending, and access your MedSave account with our comprehensive dashboard." />
+<script type="module" src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Fmedsavehe3173back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.8"></script>
+</head>
+<body class="bg-background">
+    <!-- Navigation Header -->
+    <header class="bg-surface shadow-soft sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <svg class="h-10 w-10 text-primary" viewBox="0 0 40 40" fill="currentColor">
+                        <path d="M20 4C11.163 4 4 11.163 4 20s7.163 16 16 16 16-7.163 16-16S28.837 4 20 4zm0 6c2.206 0 4 1.794 4 4s-1.794 4-4 4-4-1.794-4-4 1.794-4 4-4zm0 22c-3.314 0-6.26-1.686-8-4.244C12 25.686 16 24 20 24s8 1.686 8 3.756C26.26 30.314 23.314 32 20 32z"/>
+                        <circle cx="20" cy="8" r="2" fill="currentColor"/>
+                        <path d="M12 28h16v2H12z" fill="currentColor"/>
+                    </svg>
+                    <span class="ml-3 text-2xl font-bold text-primary">MedSave</span>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="homepage_healthcare_fintech_platform.html" class="text-text-secondary hover:text-primary transition-colors">Home</a>
+                    <a href="how_it_works_educational_journey.html" class="text-text-secondary hover:text-primary transition-colors">How It Works</a>
+                    <a href="healthcare_network_directory_provider_discovery.html" class="text-text-secondary hover:text-primary transition-colors">Find Providers</a>
+                    <a href="success_stories_community_impact_showcase.html" class="text-text-secondary hover:text-primary transition-colors">Success Stories</a>
+                    <a href="personal_dashboard_account_management_hub.html" class="text-primary font-semibold">Dashboard</a>
+                    
+                    <!-- User Profile Dropdown -->
+                    <div class="relative">
+                        <button id="user-menu-btn" class="flex items-center space-x-2 text-text-secondary hover:text-primary transition-colors">
+                            <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Sarah Nakamya" class="w-8 h-8 rounded-full object-cover" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                            <span class="text-sm font-medium">Sarah</span>
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        
+                        <!-- Dropdown Menu -->
+                        <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-48 bg-surface rounded-lg shadow-strong py-2">
+                            <a href="javascript:void(0)" class="block px-4 py-2 text-sm text-text-secondary hover:bg-primary-50 hover:text-primary">Profile Settings</a>
+                            <a href="javascript:void(0)" class="block px-4 py-2 text-sm text-text-secondary hover:bg-primary-50 hover:text-primary">Security</a>
+                            <a href="javascript:void(0)" class="block px-4 py-2 text-sm text-text-secondary hover:bg-primary-50 hover:text-primary">Help Center</a>
+                            <div class="border-t border-border my-1"></div>
+                            <a href="homepage_healthcare_fintech_platform.html" class="block px-4 py-2 text-sm text-error hover:bg-error-50">Sign Out</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-text-primary hover:text-primary">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="md:hidden hidden">
+                <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-surface border-t border-border">
+                    <a href="homepage_healthcare_fintech_platform.html" class="block px-3 py-2 text-text-secondary hover:text-primary">Home</a>
+                    <a href="how_it_works_educational_journey.html" class="block px-3 py-2 text-text-secondary hover:text-primary">How It Works</a>
+                    <a href="healthcare_network_directory_provider_discovery.html" class="block px-3 py-2 text-text-secondary hover:text-primary">Find Providers</a>
+                    <a href="success_stories_community_impact_showcase.html" class="block px-3 py-2 text-text-secondary hover:text-primary">Success Stories</a>
+                    <a href="personal_dashboard_account_management_hub.html" class="block px-3 py-2 text-primary font-semibold">Dashboard</a>
+                    <div class="border-t border-border pt-2">
+                        <a href="javascript:void(0)" class="block px-3 py-2 text-text-secondary hover:text-primary">Profile Settings</a>
+                        <a href="homepage_healthcare_fintech_platform.html" class="block px-3 py-2 text-error">Sign Out</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Dashboard Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Welcome Section -->
+        <section class="mb-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between">
+                <div>
+                    <h1 class="heading-lg mb-2">Good morning, Sarah! 👋</h1>
+                    <p class="body-lg text-text-secondary">Your family's health is secure and growing stronger every day.</p>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <div class="text-right">
+                        <div class="text-sm text-text-secondary">Last updated</div>
+                        <div class="text-sm font-medium text-text-primary">Aug 29, 2025 • 12:32 PM</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Account Balance Section -->
+        <section class="mb-8">
+            <div class="bg-gradient-to-br from-primary to-secondary rounded-2xl p-8 text-white relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-white opacity-10 rounded-full -mr-16 -mt-16"></div>
+                <div class="absolute bottom-0 left-0 w-24 h-24 bg-white opacity-5 rounded-full -ml-12 -mb-12"></div>
+                
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-lg font-medium opacity-90 mb-2">Available for Healthcare</h2>
+                            <div class="text-4xl md:text-5xl font-bold mb-2">UGX 450,000</div>
+                            <div class="flex items-center space-x-4 text-sm opacity-90">
+                                <span>Savings: UGX 280,000</span>
+                                <span>•</span>
+                                <span>Credit: UGX 170,000</span>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="w-16 h-16 bg-white bg-opacity-20 rounded-full flex items-center justify-center mb-2">
+                                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div class="text-xs opacity-75">Fully Protected</div>
+                        </div>
+                    </div>
+
+                    <!-- Savings Progress -->
+                    <div class="bg-white bg-opacity-20 rounded-lg p-4">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm font-medium">Monthly Goal Progress</span>
+                            <span class="text-sm">UGX 50,000 / UGX 75,000</span>
+                        </div>
+                        <div class="w-full bg-white bg-opacity-30 rounded-full h-2">
+                            <div class="bg-accent h-2 rounded-full transition-all duration-500" style="width: 67%"></div>
+                        </div>
+                        <div class="text-xs opacity-75 mt-1">Next deposit: Sep 1, 2025</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="mb-8">
+            <h2 class="heading-md mb-6">Quick Actions</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Pay Medical Bill -->
+                <button onclick="openPaymentModal()" class="card card-hover text-center p-6 group">
+                    <div class="w-16 h-16 bg-accent-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-accent-200 transition-colors">
+                        <svg class="w-8 h-8 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm0 2h12v8H4V6z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-text-primary mb-2">Pay Medical Bill</h3>
+                    <p class="text-sm text-text-secondary">Quick payment processing</p>
+                </button>
+
+                <!-- Find Provider -->
+                <a href="healthcare_network_directory_provider_discovery.html" class="card card-hover text-center p-6 group">
+                    <div class="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-primary-200 transition-colors">
+                        <svg class="w-8 h-8 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-text-primary mb-2">Find Provider</h3>
+                    <p class="text-sm text-text-secondary">200+ partner clinics</p>
+                </a>
+
+                <!-- Add Family Member -->
+                <button onclick="openFamilyModal()" class="card card-hover text-center p-6 group">
+                    <div class="w-16 h-16 bg-success-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-success-200 transition-colors">
+                        <svg class="w-8 h-8 text-success" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 7a1 1 0 10-2 0v1h-1a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-text-primary mb-2">Add Family Member</h3>
+                    <p class="text-sm text-text-secondary">Extend coverage</p>
+                </button>
+
+                <!-- Top Up Account -->
+                <button onclick="openTopUpModal()" class="card card-hover text-center p-6 group">
+                    <div class="w-16 h-16 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-secondary-200 transition-colors">
+                        <svg class="w-8 h-8 text-secondary" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z" clip-rule="evenodd"/>
+                        </svg>
+                    </div>
+                    <h3 class="font-semibold text-text-primary mb-2">Top Up Account</h3>
+                    <p class="text-sm text-text-secondary">Add funds instantly</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- Main Dashboard Grid -->
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Left Column -->
+            <div class="lg:col-span-2 space-y-8">
+                <!-- Transaction History -->
+                <section>
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="heading-md">Recent Activity</h2>
+                        <button class="text-primary hover:text-primary-600 font-medium text-sm">View All</button>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="space-y-4">
+                            <!-- Transaction Item -->
+                            <div class="flex items-center justify-between p-4 bg-success-50 rounded-lg">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 bg-success-100 rounded-full flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-text-primary">Monthly Savings Deposit</div>
+                                        <div class="text-sm text-text-secondary">Aug 28, 2025 • MTN Mobile Money</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-semibold text-success">+UGX 50,000</div>
+                                    <div class="text-sm text-text-secondary">Completed</div>
+                                </div>
+                            </div>
+
+                            <!-- Transaction Item -->
+                            <div class="flex items-center justify-between p-4 bg-primary-50 rounded-lg">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 bg-primary-100 rounded-full flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-text-primary">Medical Payment - Nakasero Hospital</div>
+                                        <div class="text-sm text-text-secondary">Aug 25, 2025 • Consultation & Lab Tests</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-semibold text-text-primary">-UGX 85,000</div>
+                                    <div class="text-sm text-text-secondary">Paid</div>
+                                </div>
+                            </div>
+
+                            <!-- Transaction Item -->
+                            <div class="flex items-center justify-between p-4 bg-accent-50 rounded-lg">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 bg-accent-100 rounded-full flex items-center justify-center">
+                                        <svg class="w-5 h-5 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M8 9a3 3 0 100-6 3 3 0 000 6zM8 11a6 6 0 016 6H2a6 6 0 016-6zM16 7a1 1 0 10-2 0v1h-1a1 1 0 100 2h1v1a1 1 0 102 0v-1h1a1 1 0 100-2h-1V7z"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-text-primary">Family Member Added</div>
+                                        <div class="text-sm text-text-secondary">Aug 22, 2025 • David Nakamya (Son)</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-semibold text-accent">Coverage Extended</div>
+                                    <div class="text-sm text-text-secondary">Active</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Health Spending Analytics -->
+                <section>
+                    <h2 class="heading-md mb-6">Health Spending Analytics</h2>
+                    
+                    <div class="card">
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <h3 class="font-semibold text-text-primary mb-4">Monthly Spending Breakdown</h3>
+                                <div class="space-y-3">
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-sm text-text-secondary">Consultations</span>
+                                        <span class="font-medium">UGX 45,000</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-primary h-2 rounded-full" style="width: 60%"></div>
+                                    </div>
+                                    
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-sm text-text-secondary">Medications</span>
+                                        <span class="font-medium">UGX 25,000</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-accent h-2 rounded-full" style="width: 33%"></div>
+                                    </div>
+                                    
+                                    <div class="flex justify-between items-center">
+                                        <span class="text-sm text-text-secondary">Lab Tests</span>
+                                        <span class="font-medium">UGX 15,000</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-2">
+                                        <div class="bg-success h-2 rounded-full" style="width: 20%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h3 class="font-semibold text-text-primary mb-4">Savings Growth</h3>
+                                <div class="h-32 bg-primary-50 rounded-lg flex items-end justify-center p-4">
+                                    <svg class="w-full h-full" viewBox="0 0 300 100">
+                                        <polyline points="20,80 60,65 100,70 140,50 180,55 220,35 260,40" fill="none" stroke="#2E86AB" stroke-width="3"/>
+                                        <circle cx="260" cy="40" r="4" fill="#F18F01"/>
+                                    </svg>
+                                </div>
+                                <div class="text-center mt-2">
+                                    <div class="text-sm text-text-secondary">6-month trend</div>
+                                    <div class="font-semibold text-success">+18% growth</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column -->
+            <div class="space-y-8">
+                <!-- Virtual Card -->
+                <section>
+                    <h2 class="heading-md mb-6">Virtual Card</h2>
+                    
+                    <div class="relative">
+                        <div class="bg-gradient-to-br from-secondary to-primary rounded-2xl p-6 text-white relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-20 h-20 bg-white opacity-10 rounded-full -mr-10 -mt-10"></div>
+                            
+                            <div class="flex justify-between items-start mb-8">
+                                <div>
+                                    <div class="text-sm opacity-75 mb-1">MedSave Card</div>
+                                    <div class="text-lg font-semibold">Sarah Nakamya</div>
+                                </div>
+                                <div class="w-8 h-8 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M4 4a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2H4zm0 2h12v8H4V6z"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-2 mb-6">
+                                <div class="text-2xl font-mono tracking-wider">**** **** **** 4567</div>
+                                <div class="flex justify-between text-sm opacity-75">
+                                    <span>Valid Thru: 12/28</span>
+                                    <span>CVV: ***</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <div class="text-xs opacity-75">Daily Limit</div>
+                                    <div class="font-semibold">UGX 200,000</div>
+                                </div>
+                                <button class="text-xs bg-white bg-opacity-20 px-3 py-1 rounded-full hover:bg-opacity-30 transition-colors">
+                                    Manage Card
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Upcoming Appointments -->
+                <section>
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="heading-md">Upcoming Appointments</h2>
+                        <a href="healthcare_network_directory_provider_discovery.html" class="text-primary hover:text-primary-600 font-medium text-sm">Book New</a>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <!-- Appointment Card -->
+                        <div class="card">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-12 h-12 bg-primary-100 rounded-full flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-text-primary">Dr. Grace Mukasa</div>
+                                        <div class="text-sm text-text-secondary">General Practitioner</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-sm font-medium text-text-primary">Sep 2, 2025</div>
+                                    <div class="text-sm text-text-secondary">10:30 AM</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="text-sm text-text-secondary">
+                                    📍 Nakasero Hospital, Kampala
+                                </div>
+                                <button class="text-primary hover:text-primary-600 text-sm font-medium">
+                                    Reschedule
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- No more appointments message -->
+                        <div class="text-center py-6 text-text-secondary">
+                            <svg class="w-12 h-12 mx-auto mb-3 opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                            <p class="text-sm">No other appointments scheduled</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Family Members -->
+                <section>
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="heading-md">Family Coverage</h2>
+                        <button onclick="openFamilyModal()" class="text-primary hover:text-primary-600 font-medium text-sm">Add Member</button>
+                    </div>
+                    
+                    <div class="space-y-3">
+                        <!-- Family Member -->
+                        <div class="flex items-center justify-between p-4 bg-surface border border-border rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Sarah Nakamya" class="w-10 h-10 rounded-full object-cover" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <div>
+                                    <div class="font-semibold text-text-primary">Sarah Nakamya</div>
+                                    <div class="text-sm text-text-secondary">Primary Account Holder</div>
+                                </div>
+                            </div>
+                            <div class="text-sm text-success font-medium">Active</div>
+                        </div>
+
+                        <!-- Family Member -->
+                        <div class="flex items-center justify-between p-4 bg-surface border border-border rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <img src="https://images.pixabay.com/photos/2016/11/21/12/42/beard-1845166_1280.jpg" alt="David Nakamya" class="w-10 h-10 rounded-full object-cover" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <div>
+                                    <div class="font-semibold text-text-primary">David Nakamya</div>
+                                    <div class="text-sm text-text-secondary">Son • Age 12</div>
+                                </div>
+                            </div>
+                            <div class="text-sm text-success font-medium">Active</div>
+                        </div>
+
+                        <!-- Family Member -->
+                        <div class="flex items-center justify-between p-4 bg-surface border border-border rounded-lg">
+                            <div class="flex items-center space-x-3">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616c9c0b8c7?auto=format&fit=crop&w=400&q=80" alt="Grace Nakamya" class="w-10 h-10 rounded-full object-cover" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1584824486509-112e4181ff6b?q=80&w=2940&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'; this.onerror=null;" />
+                                <div>
+                                    <div class="font-semibold text-text-primary">Grace Nakamya</div>
+                                    <div class="text-sm text-text-secondary">Daughter • Age 8</div>
+                                </div>
+                            </div>
+                            <div class="text-sm text-success font-medium">Active</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Notifications -->
+                <section>
+                    <h2 class="heading-md mb-6">Recent Notifications</h2>
+                    
+                    <div class="space-y-3">
+                        <!-- Notification -->
+                        <div class="flex items-start space-x-3 p-4 bg-success-50 border border-success-200 rounded-lg">
+                            <div class="w-8 h-8 bg-success-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <svg class="w-4 h-4 text-success" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-semibold text-success-800 mb-1">Payment Successful</div>
+                                <div class="text-sm text-success-700">Your medical bill of UGX 85,000 has been paid successfully.</div>
+                                <div class="text-xs text-success-600 mt-1">2 hours ago</div>
+                            </div>
+                        </div>
+
+                        <!-- Notification -->
+                        <div class="flex items-start space-x-3 p-4 bg-primary-50 border border-primary-200 rounded-lg">
+                            <div class="w-8 h-8 bg-primary-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <svg class="w-4 h-4 text-primary" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-semibold text-primary-800 mb-1">Appointment Reminder</div>
+                                <div class="text-sm text-primary-700">Don't forget your appointment with Dr. Grace Mukasa tomorrow at 10:30 AM.</div>
+                                <div class="text-xs text-primary-600 mt-1">1 day ago</div>
+                            </div>
+                        </div>
+
+                        <!-- Notification -->
+                        <div class="flex items-start space-x-3 p-4 bg-accent-50 border border-accent-200 rounded-lg">
+                            <div class="w-8 h-8 bg-accent-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <svg class="w-4 h-4 text-accent" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-semibold text-accent-800 mb-1">Savings Milestone</div>
+                                <div class="text-sm text-accent-700">Congratulations! You've reached UGX 250,000 in total savings.</div>
+                                <div class="text-xs text-accent-600 mt-1">3 days ago</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Payment Modal -->
+    <div id="payment-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-surface rounded-2xl max-w-md w-full p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="heading-sm">Pay Medical Bill</h3>
+                <button onclick="closePaymentModal()" class="text-text-secondary hover:text-text-primary">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <form class="space-y-4">
+                <div>
+                    <label class="form-label">Provider/Hospital</label>
+                    <input type="text" class="form-input" placeholder="Enter provider name" />
+                </div>
+                
+                <div>
+                    <label class="form-label">Bill Amount</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-3 text-text-secondary">UGX</span>
+                        <input type="number" class="form-input pl-16" placeholder="0" />
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="form-label">Reference Number (Optional)</label>
+                    <input type="text" class="form-input" placeholder="Bill reference number" />
+                </div>
+                
+                <div class="flex space-x-3 pt-4">
+                    <button type="button" onclick="closePaymentModal()" class="btn-outline flex-1">Cancel</button>
+                    <button type="submit" class="btn-primary flex-1">Pay Now</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Top Up Modal -->
+    <div id="topup-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-surface rounded-2xl max-w-md w-full p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="heading-sm">Top Up Account</h3>
+                <button onclick="closeTopUpModal()" class="text-text-secondary hover:text-text-primary">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <form class="space-y-4">
+                <div>
+                    <label class="form-label">Amount</label>
+                    <div class="relative">
+                        <span class="absolute left-3 top-3 text-text-secondary">UGX</span>
+                        <input type="number" class="form-input pl-16" placeholder="50,000" />
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="form-label">Payment Method</label>
+                    <select class="form-input">
+                        <option>MTN Mobile Money</option>
+                        <option>Airtel Money</option>
+                        <option>Bank Transfer</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-input" placeholder="+256 700 123 456" />
+                </div>
+                
+                <div class="flex space-x-3 pt-4">
+                    <button type="button" onclick="closeTopUpModal()" class="btn-outline flex-1">Cancel</button>
+                    <button type="submit" class="btn-primary flex-1">Add Funds</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Family Member Modal -->
+    <div id="family-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-surface rounded-2xl max-w-md w-full p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="heading-sm">Add Family Member</h3>
+                <button onclick="closeFamilyModal()" class="text-text-secondary hover:text-text-primary">
+                    <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <form class="space-y-4">
+                <div>
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" placeholder="Enter full name" />
+                </div>
+                
+                <div>
+                    <label class="form-label">Relationship</label>
+                    <select class="form-input">
+                        <option>Spouse</option>
+                        <option>Child</option>
+                        <option>Parent</option>
+                        <option>Sibling</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="form-label">Date of Birth</label>
+                    <input type="date" class="form-input" />
+                </div>
+                
+                <div>
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-input" placeholder="+256 700 123 456" />
+                </div>
+                
+                <div class="flex space-x-3 pt-4">
+                    <button type="button" onclick="closeFamilyModal()" class="btn-outline flex-1">Cancel</button>
+                    <button type="submit" class="btn-primary flex-1">Add Member</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // User dropdown toggle
+        document.getElementById('user-menu-btn').addEventListener('click', function() {
+            const dropdown = document.getElementById('user-dropdown');
+            dropdown.classList.toggle('hidden');
+        });
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const userMenuBtn = document.getElementById('user-menu-btn');
+            const dropdown = document.getElementById('user-dropdown');
+            
+            if (!userMenuBtn.contains(event.target) && !dropdown.contains(event.target)) {
+                dropdown.classList.add('hidden');
+            }
+        });
+
+        // Modal functions
+        function openPaymentModal() {
+            document.getElementById('payment-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePaymentModal() {
+            document.getElementById('payment-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openTopUpModal() {
+            document.getElementById('topup-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeTopUpModal() {
+            document.getElementById('topup-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openFamilyModal() {
+            document.getElementById('family-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeFamilyModal() {
+            document.getElementById('family-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Close modals when clicking outside
+        document.addEventListener('click', function(event) {
+            const modals = ['payment-modal', 'topup-modal', 'family-modal'];
+            
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (event.target === modal) {
+                    modal.classList.add('hidden');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+
+        // Simulate real-time updates
+        function updateAccountBalance() {
+            // This would typically fetch real data from an API
+            const balanceElement = document.querySelector('.text-4xl.md\\:text-5xl');
+            if (balanceElement) {
+                // Add subtle animation to show data is live
+                balanceElement.style.opacity = '0.7';
+                setTimeout(() => {
+                    balanceElement.style.opacity = '1';
+                }, 200);
+            }
+        }
+
+        // Update balance every 30 seconds (in a real app, this would be WebSocket-based)
+        setInterval(updateAccountBalance, 30000);
+
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add loading states and animations
+            const cards = document.querySelectorAll('.card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.3s ease-out';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
