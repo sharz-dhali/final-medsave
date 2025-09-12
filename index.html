@@ -108,6 +108,10 @@
             setInterval(function() {
                 dots = (dots + 1) % 4;
                 redirectMessage.textContent = 'Redirecting to homepage' + '.'.repeat(dots);
+         setTimeout(function() {
+          console.log('Redirecting to homepage...');
+          window.location.href = 'homepage_healthcare_fintech_platform.html';
+}, 3000);
             }, 500);
         });
     </script>
